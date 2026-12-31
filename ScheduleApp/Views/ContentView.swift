@@ -20,9 +20,20 @@ struct ContentView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-            floatingBottomBar
-                .padding(.horizontal, 16)
-                .padding(.bottom, 10)
+            VStack(spacing: 0) {
+                LinearGradient(
+                    colors: [Color.clear, PurpleTheme.bgBottom.opacity(0.92)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: 28)
+                .allowsHitTesting(false)
+
+                floatingBottomBar
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 10)
+                    .background(PurpleTheme.bgBottom.opacity(0.82).ignoresSafeArea(edges: .bottom))
+            }
         }
         .overlay(alignment: .top) {
             if let toast = store.toast {
@@ -35,7 +46,7 @@ struct ContentView: View {
         .sheet(isPresented: $showProfileSheet) {
             ProfileSheet()
                 .environmentObject(store)
-                .presentationDetents([.medium, .large])
+                .presentationDetents([.fraction(0.66), .large])
                 .presentationDragIndicator(.visible)
         }
     }

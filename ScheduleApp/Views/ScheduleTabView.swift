@@ -357,6 +357,8 @@ struct ScheduleTabView: View {
                                 .foregroundColor(PurpleTheme.accentBright)
                         }
                     }
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }

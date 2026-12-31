@@ -42,6 +42,7 @@ jobs:
 
       - name: Package IPA for Sidelight
         run: |
+          plutil -p build/Build/Products/Release-iphoneos/ScheduleApp.app/Info.plist
           rm -rf Payload ScheduleApp.ipa
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/ScheduleApp.app Payload/

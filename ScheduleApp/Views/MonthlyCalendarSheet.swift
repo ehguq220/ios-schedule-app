@@ -32,121 +32,121 @@ struct MonthlyCalendarSheet: View {
         ZStack {
             PurpleTheme.sheetBg.ignoresSafeArea()
 
-            VStack(spacing: 16) {
-                if case let .move(title, subtitle) = mode {
-                    HStack(spacing: 10) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("📅 \(title)")
-                                .font(.system(size: 13.5, weight: .bold))
-                                .foregroundColor(Color(hex: "#E6DAFF"))
-                                .lineLimit(1)
-                            Text(subtitle)
-                                .font(.system(size: 11.5))
-                                .foregroundColor(PurpleTheme.textSecondary)
-                                .lineLimit(1)
-                        }
-                        Spacer()
-                        Button("취소") {
-                            dismiss()
-                        }
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(Capsule().fill(Color.white.opacity(0.12)))
-                        .buttonStyle(.plain)
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 10)
-                    .background(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .fill(PurpleTheme.accentMuted.opacity(0.18))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                    .stroke(PurpleTheme.accentBright.opacity(0.28), lineWidth: 1)
-                            )
-                    )
-                }
-
-                // Month Header
-                HStack {
-                    Text(DateKeyHelper.yearMonthTitle(for: displayedMonth))
-                        .font(.system(size: 19, weight: .bold))
-                        .foregroundColor(.white)
-
-                    Spacer()
-
-                    HStack(spacing: 8) {
-                        Button("오늘") {
-                            onSelectDate(Date())
-                            dismiss()
-                        }
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(Color(hex: "#E8DCFF"))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .background(Capsule().fill(PurpleTheme.accentMuted.opacity(0.22)))
-                        .buttonStyle(.plain)
-
-                        Button {
-                            shiftMonth(by: -1)
-                        } label: {
-                            Image(systemName: "chevron.left")
-                                .font(.system(size: 13, weight: .bold))
-                                .foregroundColor(.white)
-                                .frame(width: 32, height: 32)
-                                .background(Circle().fill(PurpleTheme.accentMuted.opacity(0.18)))
-                        }
-                        .buttonStyle(.plain)
-
-                        Button {
-                            shiftMonth(by: 1)
-                        } label: {
-                            Image(systemName: "chevron.right")
-                                .font(.system(size: 13, weight: .bold))
-                                .foregroundColor(.white)
-                                .frame(width: 32, height: 32)
-                                .background(Circle().fill(PurpleTheme.accentMuted.opacity(0.18)))
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-
-                // Weekday headers
-                LazyVGrid(columns: columns, spacing: 6) {
-                    ForEach(0..<7, id: \.self) { idx in
-                        Text(weekdays[idx])
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(spacing: 16) {
+                    if case let .move(title, subtitle) = mode {
+                        HStack(spacing: 10) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("📅 \(title)")
+                                    .font(.system(size: 13.5, weight: .bold))
+                                    .foregroundColor(Color(hex: "#E6DAFF"))
+                                    .lineLimit(1)
+                                Text(subtitle)
+                                    .font(.system(size: 11.5))
+                                    .foregroundColor(PurpleTheme.textSecondary)
+                                    .lineLimit(1)
+                            }
+                            Spacer()
+                            Button("취소") {
+                                dismiss()
+                            }
                             .font(.system(size: 12, weight: .semibold))
-                            .foregroundColor(idx == 0 ? Color(hex: "#FDA4AF") : (idx == 6 ? Color(hex: "#C4B5FD") : PurpleTheme.textTertiary))
+                            .foregroundColor(.white)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(Capsule().fill(Color.white.opacity(0.12)))
+                            .buttonStyle(.plain)
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(PurpleTheme.accentMuted.opacity(0.18))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                        .stroke(PurpleTheme.accentBright.opacity(0.28), lineWidth: 1)
+                                )
+                        )
                     }
-                }
 
-                // Calendar cells
-                LazyVGrid(columns: columns, spacing: 6) {
-                    ForEach(Array(monthGridDays().enumerated()), id: \.offset) { _, dateOpt in
-                        if let day = dateOpt {
-                            dayCell(day)
-                        } else {
-                            Color.clear.frame(height: 44)
+                    // Month Header
+                    HStack {
+                        Text(DateKeyHelper.yearMonthTitle(for: displayedMonth))
+                            .font(.system(size: 19, weight: .bold))
+                            .foregroundColor(.white)
+
+                        Spacer()
+
+                        HStack(spacing: 8) {
+                            Button("오늘") {
+                                onSelectDate(Date())
+                                dismiss()
+                            }
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundColor(Color(hex: "#E8DCFF"))
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(Capsule().fill(PurpleTheme.accentMuted.opacity(0.22)))
+                            .buttonStyle(.plain)
+
+                            Button {
+                                shiftMonth(by: -1)
+                            } label: {
+                                Image(systemName: "chevron.left")
+                                    .font(.system(size: 13, weight: .bold))
+                                    .foregroundColor(.white)
+                                    .frame(width: 32, height: 32)
+                                    .background(Circle().fill(PurpleTheme.accentMuted.opacity(0.18)))
+                            }
+                            .buttonStyle(.plain)
+
+                            Button {
+                                shiftMonth(by: 1)
+                            } label: {
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 13, weight: .bold))
+                                    .foregroundColor(.white)
+                                    .frame(width: 32, height: 32)
+                                    .background(Circle().fill(PurpleTheme.accentMuted.opacity(0.18)))
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
+
+                    // Weekday headers
+                    LazyVGrid(columns: columns, spacing: 6) {
+                        ForEach(0..<7, id: \.self) { idx in
+                            Text(weekdays[idx])
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundColor(idx == 0 ? Color(hex: "#FDA4AF") : (idx == 6 ? Color(hex: "#C4B5FD") : PurpleTheme.textTertiary))
+                        }
+                    }
+
+                    // Calendar cells
+                    LazyVGrid(columns: columns, spacing: 6) {
+                        ForEach(Array(monthGridDays().enumerated()), id: \.offset) { _, dateOpt in
+                            if let day = dateOpt {
+                                dayCell(day)
+                            } else {
+                                Color.clear.frame(height: 44)
+                            }
+                        }
+                    }
+
+                    Divider()
+                        .background(PurpleTheme.accentBright.opacity(0.15))
+
+                    HStack(spacing: 18) {
+                        legendDot(color: TimeSlot.morning.dotColor, label: "아침")
+                        legendDot(color: TimeSlot.afternoon.dotColor, label: "낮")
+                        legendDot(color: TimeSlot.evening.dotColor, label: "저녁")
+                    }
+                    .padding(.top, 2)
                 }
-
-                Divider()
-                    .background(PurpleTheme.accentBright.opacity(0.15))
-
-                HStack(spacing: 18) {
-                    legendDot(color: TimeSlot.morning.dotColor, label: "아침")
-                    legendDot(color: TimeSlot.afternoon.dotColor, label: "낮")
-                    legendDot(color: TimeSlot.evening.dotColor, label: "저녁")
-                }
-                .padding(.top, 2)
-
-                Spacer(minLength: 0)
+                .padding(.horizontal, 20)
+                .padding(.top, 26)
+                .padding(.bottom, 24)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 20)
-            .padding(.bottom, 16)
         }
     }
 

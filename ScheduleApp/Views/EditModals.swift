@@ -578,93 +578,94 @@ struct FocusMusicSheet: View {
         ZStack {
             Color(hex: "#17112A").ignoresSafeArea()
 
-            VStack(alignment: .leading, spacing: 14) {
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("♪ 집중 배경음")
-                            .font(.system(size: 19, weight: .bold))
-                            .foregroundColor(.white)
-                        Text("오프라인으로 즉시 생성되는 포커스 사운드")
-                            .font(.system(size: 12))
-                            .foregroundColor(PurpleTheme.textSecondary)
-                    }
-                    Spacer()
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 12, weight: .bold))
-                            .foregroundColor(.white)
-                            .frame(width: 30, height: 30)
-                            .background(Circle().fill(Color.white.opacity(0.1)))
-                    }
-                    .buttonStyle(.plain)
-                }
-
-                VStack(spacing: 8) {
-                    ForEach(AmbientSoundType.allCases) { track in
-                        let active = store.ambientSound == track
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("♪ 집중 배경음")
+                                .font(.system(size: 19, weight: .bold))
+                                .foregroundColor(.white)
+                            Text("오프라인으로 즉시 생성되는 포커스 사운드")
+                                .font(.system(size: 12))
+                                .foregroundColor(PurpleTheme.textSecondary)
+                        }
+                        Spacer()
                         Button {
-                            store.setAmbientSound(track)
                             dismiss()
                         } label: {
-                            HStack(spacing: 12) {
-                                Text(track.emoji)
-                                    .font(.system(size: 20))
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(track.title)
-                                        .font(.system(size: 14, weight: .semibold))
-                                        .foregroundColor(.white)
-                                    Text(track.subtitle)
-                                        .font(.system(size: 12))
-                                        .foregroundColor(PurpleTheme.textSecondary)
-                                }
-                                Spacer()
-                                if active {
-                                    Text("재생 중")
-                                        .font(.system(size: 11.5, weight: .bold))
-                                        .foregroundColor(Color(hex: "#DFD0FF"))
-                                }
-                            }
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 12)
-                            .background(
-                                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                    .fill(active ? PurpleTheme.accentMuted.opacity(0.26) : Color.white.opacity(0.05))
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                            .stroke(active ? PurpleTheme.accentBright : Color.white.opacity(0.08), lineWidth: 1)
-                                    )
-                            )
+                            Image(systemName: "xmark")
+                                .font(.system(size: 12, weight: .bold))
+                                .foregroundColor(.white)
+                                .frame(width: 30, height: 30)
+                                .background(Circle().fill(Color.white.opacity(0.1)))
                         }
                         .buttonStyle(.plain)
                     }
-                }
 
-                HStack(spacing: 12) {
-                    Text("볼륨")
-                        .font(.system(size: 12.5))
-                        .foregroundColor(PurpleTheme.textSecondary)
-                    Slider(
-                        value: Binding(
-                            get: { store.ambientVolume },
-                            set: { store.setAmbientVolume($0) }
-                        ),
-                        in: 0.05...1.0
-                    )
-                    .tint(PurpleTheme.accent)
-                    Text("\(Int(round(store.ambientVolume * 100)))%")
-                        .font(.system(size: 12.5, weight: .semibold))
-                        .monospacedDigit()
-                        .foregroundColor(.white)
-                        .frame(width: 40, alignment: .trailing)
-                }
-                .padding(.top, 4)
+                    VStack(spacing: 8) {
+                        ForEach(AmbientSoundType.allCases) { track in
+                            let active = store.ambientSound == track
+                            Button {
+                                store.setAmbientSound(track)
+                                dismiss()
+                            } label: {
+                                HStack(spacing: 12) {
+                                    Text(track.emoji)
+                                        .font(.system(size: 20))
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(track.title)
+                                            .font(.system(size: 14, weight: .semibold))
+                                            .foregroundColor(.white)
+                                        Text(track.subtitle)
+                                            .font(.system(size: 12))
+                                            .foregroundColor(PurpleTheme.textSecondary)
+                                    }
+                                    Spacer()
+                                    if active {
+                                        Text("재생 중")
+                                            .font(.system(size: 11.5, weight: .bold))
+                                            .foregroundColor(Color(hex: "#DFD0FF"))
+                                    }
+                                }
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 12)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                        .fill(active ? PurpleTheme.accentMuted.opacity(0.26) : Color.white.opacity(0.05))
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                                .stroke(active ? PurpleTheme.accentBright : Color.white.opacity(0.08), lineWidth: 1)
+                                        )
+                                )
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
 
-                Spacer(minLength: 0)
+                    HStack(spacing: 12) {
+                        Text("볼륨")
+                            .font(.system(size: 12.5))
+                            .foregroundColor(PurpleTheme.textSecondary)
+                        Slider(
+                            value: Binding(
+                                get: { store.ambientVolume },
+                                set: { store.setAmbientVolume($0) }
+                            ),
+                            in: 0.05...1.0
+                        )
+                        .tint(PurpleTheme.accent)
+                        Text("\(Int(round(store.ambientVolume * 100)))%")
+                            .font(.system(size: 12.5, weight: .semibold))
+                            .monospacedDigit()
+                            .foregroundColor(.white)
+                            .frame(width: 40, alignment: .trailing)
+                    }
+                    .padding(.top, 4)
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 26)
+                .padding(.bottom, 24)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 20)
         }
     }
 }
@@ -679,70 +680,71 @@ struct TemplatesSheet: View {
         ZStack {
             PurpleTheme.sheetBg.ignoresSafeArea()
 
-            VStack(alignment: .leading, spacing: 14) {
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("루틴 템플릿 불러오기")
-                            .font(.system(size: 19, weight: .bold))
-                            .foregroundColor(.white)
-                        Text("탭 한 번으로 시간대별 루틴을 추가해요")
-                            .font(.system(size: 12))
-                            .foregroundColor(PurpleTheme.textSecondary)
-                    }
-                    Spacer()
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 12, weight: .bold))
-                            .foregroundColor(.white)
-                            .frame(width: 30, height: 30)
-                            .background(Circle().fill(Color.white.opacity(0.1)))
-                    }
-                    .buttonStyle(.plain)
-                }
-
-                VStack(spacing: 10) {
-                    ForEach(RoutineTemplate.samples) { tpl in
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("루틴 템플릿 불러오기")
+                                .font(.system(size: 19, weight: .bold))
+                                .foregroundColor(.white)
+                            Text("탭 한 번으로 시간대별 루틴을 추가해요")
+                                .font(.system(size: 12))
+                                .foregroundColor(PurpleTheme.textSecondary)
+                        }
+                        Spacer()
                         Button {
-                            store.applyTemplate(tpl)
                             dismiss()
                         } label: {
-                            VStack(alignment: .leading, spacing: 4) {
-                                HStack {
-                                    Text(tpl.name)
-                                        .font(.system(size: 15, weight: .bold))
-                                        .foregroundColor(.white)
-                                    Spacer()
-                                    Text("+ 적용")
-                                        .font(.system(size: 12, weight: .semibold))
-                                        .foregroundColor(Color(hex: "#E2D4FF"))
-                                        .padding(.horizontal, 10)
-                                        .padding(.vertical, 4)
-                                        .background(Capsule().fill(PurpleTheme.accentMuted.opacity(0.26)))
-                                }
-                                Text(tpl.desc)
-                                    .font(.system(size: 12.5))
-                                    .foregroundColor(PurpleTheme.textSecondary)
-                            }
-                            .padding(14)
-                            .background(
-                                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                    .fill(Color(hex: "#1F1736"))
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 18, style: .continuous)
-                                            .stroke(PurpleTheme.accentBright.opacity(0.16), lineWidth: 1)
-                                    )
-                            )
+                            Image(systemName: "xmark")
+                                .font(.system(size: 12, weight: .bold))
+                                .foregroundColor(.white)
+                                .frame(width: 30, height: 30)
+                                .background(Circle().fill(Color.white.opacity(0.1)))
                         }
                         .buttonStyle(.plain)
                     }
-                }
 
-                Spacer(minLength: 0)
+                    VStack(spacing: 10) {
+                        ForEach(RoutineTemplate.samples) { tpl in
+                            Button {
+                                store.applyTemplate(tpl)
+                                dismiss()
+                            } label: {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    HStack {
+                                        Text(tpl.name)
+                                            .font(.system(size: 15, weight: .bold))
+                                            .foregroundColor(.white)
+                                        Spacer()
+                                        Text("+ 적용")
+                                            .font(.system(size: 12, weight: .semibold))
+                                            .foregroundColor(Color(hex: "#E2D4FF"))
+                                            .padding(.horizontal, 10)
+                                            .padding(.vertical, 4)
+                                            .background(Capsule().fill(PurpleTheme.accentMuted.opacity(0.26)))
+                                    }
+                                    Text(tpl.desc)
+                                        .font(.system(size: 12.5))
+                                        .foregroundColor(PurpleTheme.textSecondary)
+                                }
+                                .padding(14)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                        .fill(Color(hex: "#1F1736"))
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                                .stroke(PurpleTheme.accentBright.opacity(0.16), lineWidth: 1)
+                                        )
+                                )
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 26)
+                .padding(.bottom, 24)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 20)
         }
     }
 }
